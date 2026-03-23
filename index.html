@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CadastrApp</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+  <!-- MODAL DE EDIÇÃO -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="panel-title">// editar produto</span>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <form id="form-editar">
+      <div class="field">
+        <label for="edit-nome">nome</label>
+        <input type="text" id="edit-nome" required />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="edit-preco">preço (R$)</label>
+          <input type="number" id="edit-preco" step="0.01" min="0" required />
+        </div>
+        <div class="field">
+          <label for="edit-estoque">estoque</label>
+          <input type="number" id="edit-estoque" min="0" required />
+        </div>
+      </div>
+      <div class="field">
+        <label for="edit-categoria">categoria</label>
+        <select id="edit-categoria" required>
+          <option value="Panificação">Panificação</option>
+          <option value="Confeitaria">Confeitaria</option>
+          <option value="Salgados">Salgados</option>
+          <option value="Bebidas">Bebidas</option>
+          <option value="Outros">Outros</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-save">salvar alterações</button>
+    </form>
+  </div>
+</div>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="logo">
+      <div class="logo-icon">C</div>
+      <div>
+        <span class="logo-text">CadastrApp</span>
+        <span class="logo-sub">gestão de produtos</span>
+      </div>
+    </div>
+    <span class="badge-gold">portfólio · 2025</span>
+  </header>
+
+  <!-- CARDS DE MÉTRICA -->
+  <section class="stats-row">
+    <div class="stat">
+      <span class="stat-label">produtos</span>
+      <span class="stat-value accent" id="total-produtos">0</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">itens em estoque</span>
+      <span class="stat-value" id="total-estoque">0</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">alerta de estoque</span>
+      <span class="stat-value warn" id="total-alerta">0</span>
+    </div>
+  </section>
+
+  <!-- FORMULÁRIO + GRÁFICO -->
+  <main class="two-col">
+
+    <div class="panel">
+      <p class="panel-title">novo produto</p>
+      <form id="form-produto">
+        <div class="field">
+          <label for="nome">Nome do produto</label>
+          <input type="text" id="nome" placeholder="ex: Pão francês" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="preco">Preço (R$)</label>
+            <input type="number" id="preco" placeholder="0,00" step="0.01" min="0" required />
+          </div>
+          <div class="field">
+            <label for="estoque">Estoque</label>
+            <input type="number" id="estoque" placeholder="0" min="0" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="categoria">Categoria</label>
+          <select id="categoria" required>
+            <option value="">selecionar</option>
+            <option value="Panificação">Panificação</option>
+            <option value="Confeitaria">Confeitaria</option>
+            <option value="Salgados">Salgados</option>
+            <option value="Bebidas">Bebidas</option>
+            <option value="Outros">Outros</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-save">+ salvar produto</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <p class="panel-title">estoque por categoria</p>
+      <div class="chart-wrap">
+        <canvas id="stockChart"></canvas>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- TABELA -->
+  <section class="table-panel">
+    <table id="tabela-produtos">
+      <thead>
+        <tr>
+          <th>Produto</th>
+          <th>Categoria</th>
+          <th>Preço</th>
+          <th>Estoque</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="empty-state" id="empty-state">
+  <span class="empty-icon">[ ]</span>
+  <span class="empty-text">nenhum produto cadastrado ainda</span>
+</div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
